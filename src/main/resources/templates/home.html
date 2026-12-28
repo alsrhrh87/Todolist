@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Todolist</title>
+</head>
+<body>
+    <div class="main-container">
+        <div class="all-todolist">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ToDo</th>
+                        <th>Created_at</th>
+                        <th>Updated_at</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="todo : ${allTodolist}">
+                        <td th:text="*{todo.title}">1</td>
+                        <td th:text="*{todo.created_at}">1</td>
+                        <td th:text="*{todo.updated_at}">1</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="button-container">
+            <form methiod="get" action="/insert">
+                <button type="submit">Todo登録</button>
+            </form>
+
+        </div>
+    </div>
+</body>
+</html>
