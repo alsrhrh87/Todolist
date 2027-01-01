@@ -7,8 +7,8 @@ import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalTime;
 import java.util.List;
-import java.util.Optional;
 
 @Repository
 public class TodolistRepository {
@@ -70,20 +70,23 @@ public class TodolistRepository {
 
     /**
      * idでTodoアップデート
-     * @param todo
      * @param id
      */
-    public void updateTodoById(Todolist todo, Integer id) {
+    public void updateTodoById(Integer id, Todolist todo) {
+        LocalTime localTime = LocalTime.now();
         jdbcClient.sql("""
                 UPDATE todo
                 SET 
                     title = :title,
-                    description = :description
+                    description = :description,
+                    updated_at = :updated_at
                 WHERE
                     id = :id      
                 """)
                 .param("title", todo.title())
                 .param("description", todo.description())
+                .param("updated_at", localTime)
+                .param("id", id)
                 .update();
     }
 
@@ -97,7 +100,10 @@ public class TodolistRepository {
                         SELECT
                             id,
                             title,
-                            description
+                            description,
+                            is_Completed,
+                            created_at,
+                            updated_at
                         FROM
                             todo
                         WHERE

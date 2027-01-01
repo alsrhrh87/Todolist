@@ -17,7 +17,11 @@
                 </thead>
                 <tbody>
                     <tr th:each="todo : ${allTodolist}">
-                        <td th:text="*{todo.title}">1</td>
+                        <td>
+                            <a th:href="@{detail/{id}(id=${todo.id})}" th:text="*{todo.title}">
+                                1
+                            </a>
+                        </td>
                         <td th:text="*{todo.created_at}">1</td>
                         <td th:text="*{todo.updated_at}">1</td>
                     </tr>
@@ -25,10 +29,9 @@
             </table>
         </div>
         <div class="button-container">
-            <form methiod="get" action="/insert">
+            <form method="get" action="/insert">
                 <button type="submit">Todo登録</button>
             </form>
-
         </div>
     </div>
 </body>

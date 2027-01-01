@@ -6,7 +6,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Objects;
 
 @Service
 public class TodolistService {
@@ -32,29 +31,25 @@ public class TodolistService {
      * @param todo
      */
     public void makeTodo(Todolist todo) {
-
         todolistRepository.insertTodolist(todo);
+    }
+
+    /**
+     * IdでTodoを取得する
+     * @param id
+     * @return
+     */
+    public Todolist findTodoById(Integer id) {
+        return todolistRepository.findTodoById(id);
     }
 
     /**
      * Todoアップデート
      * @param todo
      */
-    public void updateTodo(Todolist todo) {
-        Todolist getTodoFromDB = todolistRepository.findTodoById(todo.id());
-
-        //データが存在しない場合、アップデート処理を行わない
-        if (getTodoFromDB.title().isBlank()) {
-            return;
-        }
-
-        //題目や内容が変更されてない場合、アップデート処理を行わない
-        if (getTodoFromDB.title().equals(todo.title()) && Objects.equals(getTodoFromDB.description(), todo.description())) {
-            return;
-        }
-
+    public void updateTodo(Integer id, Todolist todo) {
         // Todoのアップデート処理
-        todolistRepository.updateTodoById(todo, getTodoFromDB.id());
+        todolistRepository.updateTodoById(id, todo);
 
     }
 }

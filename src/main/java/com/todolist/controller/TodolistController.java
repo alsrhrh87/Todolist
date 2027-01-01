@@ -6,10 +6,7 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -28,7 +25,7 @@ public class TodolistController {
      * @param model
      * @return
      */
-    @GetMapping("/")
+    @GetMapping("/home")
     public String home(Model model) {
         //既存のTodoリストを取得して画面に表示する
         List<Todolist> allTodolist = todolistService.searchAllTodolist();
@@ -48,6 +45,17 @@ public class TodolistController {
     }
 
     /**
+     * 画面遷移（Todoアップデート画面）
+     * @return
+     */
+    @GetMapping("/detail/{id}")
+    public String moveToDetail(Model model, Todolist todo) {
+        todo = todolistService.findTodoById(todo.id());
+        model.addAttribute("todo", todo);
+        return "detail";
+    }
+
+    /**
      * Todo登録
      * @param todo
      * @return
@@ -63,10 +71,9 @@ public class TodolistController {
      * @param todo
      * @return
      */
-    @PutMapping("/{id}")
-    public String updateTodo(@ModelAttribute Todolist todo) {
-        todolistService.updateTodo(todo);
-
-        return "home";
+    @PutMapping("/update/{id}")
+    public String updateTodo(@PathVariable Integer id, @ModelAttribute Todolist todo) {
+        todolistService.updateTodo(id, todo);
+        return "redirect:/detail/" + id;
     }
 }
