@@ -112,7 +112,22 @@ public class TodolistRepository {
                 .param("id", id)
                 .query(Todolist.class)
                 .single();
-
         return todo;
+    }
+
+    /**
+     * todo削除(IDが複数の場合、SpringがINに入れてくれる
+     * @param todoIds
+     */
+    public void deleteTodos(List<Integer> todoIds) {
+        jdbcClient.sql("""
+                DELETE
+                FROM
+                    todo
+                WHERE
+                    id IN (:todoIds)
+                """)
+                .param("todoIds", todoIds)
+                .update();
     }
 }

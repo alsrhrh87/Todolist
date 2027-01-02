@@ -76,4 +76,10 @@ public class TodolistController {
         todolistService.updateTodo(id, todo);
         return "redirect:/detail/" + id;
     }
+
+    @DeleteMapping("/done")
+    public String deleteTodos(@RequestParam List<Integer> todoIds) {
+        todolistService.deleteTodos(todoIds);
+        return "redirect:/home";
+    }
 }

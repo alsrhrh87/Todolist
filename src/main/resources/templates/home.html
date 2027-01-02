@@ -13,6 +13,7 @@
                         <th>ToDo</th>
                         <th>Created_at</th>
                         <th>Updated_at</th>
+                        <th>Done</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -24,13 +25,20 @@
                         </td>
                         <td th:text="*{todo.created_at}">1</td>
                         <td th:text="*{todo.updated_at}">1</td>
+                        <td>
+                            <input type="checkbox" th:value="${todo.id}" name="todoIds" form="deleteForm"/>
+                        </td>
                     </tr>
                 </tbody>
             </table>
         </div>
         <div class="button-container">
-            <form method="get" action="/insert">
+            <form method="get" th:action="@{/insert}">
                 <button type="submit">Todo登録</button>
+            </form>
+            <form id="deleteForm" method="post" th:action="@{/done}">
+                <input type="hidden" name="_method" value="delete"/>
+                <button type="submit">Todo削除</button>
             </form>
         </div>
     </div>

@@ -50,6 +50,9 @@ public class TodolistService {
     public void updateTodo(Integer id, Todolist todo) {
         // Todoのアップデート処理
         todolistRepository.updateTodoById(id, todo);
+    }
 
+    public void deleteTodos(List<Integer> todoIds) {
+        todolistRepository.deleteTodos(todoIds);
     }
 }
